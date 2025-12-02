@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Directory | HJQM Mumbai - Halal Business Network</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional Styles for Business Directory */
+        .page-header {
+            padding: 60px 0 30px;
+            background: linear-gradient(135deg, #1a5fb4 0%, #2ec27e 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .business-directory {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .directory-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .directory-intro h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .directory-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .search-filter-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+        }
+        
+        .search-btn {
+            padding: 15px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .search-btn:hover {
+            background: #154b8a;
+            transform: translateY(-2px);
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .filter-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .business-categories {
+            margin-bottom: 40px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .category-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+        }
+        
+        .category-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .category-count {
+            color: #666;
+            font-size: 12px;
+            background: #f0f7ff;
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .business-listing {
+            margin-bottom: 40px;
+        }
+        
+        .listing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .sort-options select {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .business-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .business-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .business-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .business-badge.halal {
+            background: var(--success-color);
+        }
+        
+        .business-badge.new {
+            background: var(--accent-color);
+        }
+        
+        .business-badge.verified {
+            background: var(--primary-color);
+        }
+        
+        .business-image {
+            height: 180px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 48px;
+        }
+        
+        .business-info {
+            padding: 20px;
+        }
+        
+        .business-category {
+            display: inline-block;
+            background: #f0f7ff;
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .business-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .business-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .business-location i {
+            color: var(--primary-color);
+        }
+        
+        .business-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .business-contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .contact-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .contact-btn:hover {
+            background: #154b8a;
+            transform: translateY(-2px);
+        }
+        
+        .business-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #f5c211;
+        }
+        
+        .add-business-section {
+            background: linear-gradient(135deg, #1a5fb4 0%, #2ec27e 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .add-business-section h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .add-business-section p {
+            opacity: 0.9;
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .add-btn {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+        
+        .add-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .business-benefits {
+            padding: 40px 0;
+            background: white;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .benefit-card:hover h3,
+        .benefit-card:hover p {
+            color: white;
+        }
+        
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+        }
+        
+        .benefit-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .benefit-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .filter-options {
+                flex-direction: column;
+            }
+            
+            .business-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .directory-stats {
+                gap: 15px;
+            }
+            
+            .stat-box {
+                min-width: 120px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Marquee Announcement Bar -->
+    <div class="marquee-bar">
+        <div class="container">
+            <div class="marquee-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>Latest Business News:</span>
+            </div>
+            <div class="marquee-content">
+                <marquee behavior="scroll" direction="left" scrollamount="3">
+                    • New Business Workshop on April 10th • Special Halal Certification Assistance Available • Business Networking Event on March 28th • Qureshi Business Awards Nominations Open • Export Import Training Program Starting Soon
+                </marquee>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>HJQM</h1>
+                    <p>Hindustani Jamat-ul-Quraish Mumbai</p>
+                </div>
+            </div>
+
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <div class="current-language" id="currentLang">
+                    <i class="fas fa-globe"></i>
+                    <span>English</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="language-dropdown" id="languageDropdown">
+                    <div class="lang-option" data-lang="en">
+                        <i class="fas fa-check"></i>
+                        <span>English</span>
+                    </div>
+                    <div class="lang-option" data-lang="hi">
+                        <i class="fas fa-language"></i>
+                        <span>हिंदी (Hindi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="mr">
+                        <i class="fas fa-language"></i>
+                        <span>मराठी (Marathi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="ur">
+                        <i class="fas fa-language"></i>
+                        <span>اردو (Urdu)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                <li><a href="announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+                <li><a href="services.html"><i class="fas fa-hands-helping"></i> Services</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="business.html" class="active"><i class="fas fa-store"></i> Business Directory</a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education Help</a></li>
+                <li><a href="obituary.html"><i class="fas fa-pray"></i> Obituary</a></li>
+                <li><a href="quran.html"><i class="fas fa-quran"></i> Quran & Hadith</a></li>
+                <li><a href="contact.html"><i class="fas fa-address-book"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-store"></i> Business Directory</h1>
+            <p>Discover Halal businesses within the Qureshi community. Support local entrepreneurs and strengthen our economic network.</p>
+        </div>
+    </section>
+
+    <!-- Business Directory Main Content -->
+    <main class="business-directory">
+        <div class="container">
+            <!-- Introduction -->
+            <div class="directory-intro">
+                <h2>Promoting Tijarat (Business) in Our Community</h2>
+                <p>As part of our 3-T principles (Taleem, Tanzeem, Tijarat), we provide a platform for Qureshi entrepreneurs to showcase their businesses and connect with the community. Support local, buy from community businesses.</p>
+                
+                <div class="directory-stats">
+                    <div class="stat-box">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Registered Businesses</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">25+</span>
+                        <span class="stat-label">Business Categories</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Mumbai Areas</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Halal Certified</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="search-filter-section">
+                <h3 style="margin-bottom: 20px; color: var(--primary-color);">Find Businesses</h3>
+                
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Search for businesses, services, or products...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                
+                <div class="filter-options">
+                    <div class="filter-group">
+                        <label for="category"><i class="fas fa-tags"></i> Business Category</label>
+                        <select id="category" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="meat">Meat & Poultry</option>
+                            <option value="restaurant">Restaurants & Catering</option>
+                            <option value="leather">Leather Goods</option>
+                            <option value="textile">Textile & Clothing</option>
+                            <option value="grocery">Grocery Stores</option>
+                            <option value="construction">Construction</option>
+                            <option value="transport">Transport & Logistics</option>
+                            <option value="education">Education & Training</option>
+                            <option value="healthcare">Healthcare</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="area"><i class="fas fa-map-marker-alt"></i> Area/Location</label>
+                        <select id="area" class="filter-select">
+                            <option value="">All Areas</option>
+                            <option value="mahim">Mahim</option>
+                            <option value="parel">Parel</option>
+                            <option value="wadala">Wadala</option>
+                            <option value="dharavi">Dharavi</option>
+                            <option value="andheri">Andheri</option>
+                            <option value="sewri">Sewri</option>
+                            <option value="bandra">Bandra</option>
+                            <option value="kurla">Kurla</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sort"><i class="fas fa-sort"></i> Sort By</label>
+                        <select id="sort" class="filter-select">
+                            <option value="newest">Newest First</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="name">Name (A-Z)</option>
+                            <option value="verified">Verified First</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Categories -->
+            <div class="business-categories">
+                <h3 style="margin-bottom: 20px; color: var(--primary-color);">Browse by Category</h3>
+                <div class="categories-grid">
+                    <a href="#" class="category-card" data-category="meat">
+                        <div class="category-icon">
+                            <i class="fas fa-drumstick-bite"></i>
+                        </div>
+                        <h3>Meat & Poultry</h3>
+                        <span class="category-count">35 Businesses</span>
+                    </a>
+                    
+                    <a href="#" class="category-card" data-category="restaurant">
+                        <div class="category-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h3>Restaurants</h3>
+                        <span class="category-count">28 Businesses</span>
+                    </a>
+                    
+                    <a href="#" class="category-card" data-category="leather">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3>Leather Goods</h3>
+                        <span class="category-count">22 Businesses</span>
+                    </a>
+                    
+                    <a href="#" class="category-card" data-category="textile">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h3>Textile & Clothing</h3>
+                        <span class="category-count">18 Businesses</span>
+                    </a>
+                    
+                    <a href="#" class="category-card" data-category="grocery">
+                        <div class="category-icon">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                        <h3>Grocery Stores</h3>
+                        <span class="category-count">15 Businesses</span>
+                    </a>
+                    
+                    <a href="#" class="category-card" data-category="construction">
+                        <div class="category-icon">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <h3>Construction</h3>
+                        <span class="category-count">12 Businesses</span>
+                    </a>
+                    
+                    <a href="#" class="category-card" data-category="transport">
+                        <div class="category-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Transport</h3>
+                        <span class="category-count">10 Businesses</span>
+                    </a>
+                    
+                    <a href="#" class="category-card" data-category="other">
+                        <div class="category-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Other Businesses</h3>
+                        <span class="category-count">20 Businesses</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Featured Businesses -->
+            <div class="business-listing">
+                <div class="listing-header">
+                    <h3 style="color: var(--primary-color); margin: 0;">Featured Community Businesses</h3>
+                    <div class="sort-options">
+                        <select>
+                            <option>Show: All Businesses</option>
+                            <option>Verified Only</option>
+                            <option>New Businesses</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="business-grid" id="businessGrid">
+                    <!-- Business Card 1 -->
+                    <div class="business-card">
+                        <span class="business-badge halal">HALAL</span>
+                        <span class="business-badge verified">VERIFIED</span>
+                        <div class="business-image">
+                            <i class="fas fa-drumstick-bite"></i>
+                        </div>
+                        <div class="business-info">
+                            <span class="business-category">Meat Shop</span>
+                            <h3>Qureshi Fresh Meat Center</h3>
+                            <div class="business-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Shop No. 45, Mahim Market, Mumbai</span>
+                            </div>
+                            <p class="business-description">Fresh halal meat and poultry. Certified Qureshi butcher with 30+ years experience. Home delivery available.</p>
+                            <div class="business-contact">
+                                <button class="contact-btn">
+                                    <i class="fas fa-phone"></i> Contact
+                                </button>
+                                <div class="business-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span style="color: #666; margin-left: 5px;">(4.5)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Card 2 -->
+                    <div class="business-card">
+                        <span class="business-badge halal">HALAL</span>
+                        <span class="business-badge verified">VERIFIED</span>
+                        <div class="business-image">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="business-info">
+                            <span class="business-category">Restaurant</span>
+                            <h3>Al-Baik Restaurant</h3>
+                            <div class="business-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Parel Main Road, Mumbai</span>
+                            </div>
+                            <p class="business-description">Authentic Mughlai cuisine. Family restaurant since 1985. Catering services for weddings and events.</p>
+                            <div class="business-contact">
+                                <button class="contact-btn">
+                                    <i class="fas fa-phone"></i> Contact
+                                </button>
+                                <div class="business-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span style="color: #666; margin-left: 5px;">(4.0)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Card 3 -->
+                    <div class="business-card">
+                        <span class="business-badge halal">HALAL</span>
+                        <span class="business-badge new">NEW</span>
+                        <div class="business-image">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="business-info">
+                            <span class="business-category">Leather Goods</span>
+                            <h3>Qureshi Leather Works</h3>
+                            <div class="business-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Dharavi Leather Market, Mumbai</span>
+                            </div>
+                            <p class="business-description">Premium leather bags, jackets, and accessories. Custom orders accepted. Export quality products.</p>
+                            <div class="business-contact">
+                                <button class="contact-btn">
+                                    <i class="fas fa-phone"></i> Contact
+                                </button>
+                                <div class="business-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span style="color: #666; margin-left: 5px;">(5.0)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Card 4 -->
+                    <div class="business-card">
+                        <span class="business-badge halal">HALAL</span>
+                        <span class="business-badge verified">VERIFIED</span>
+                        <div class="business-image">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                        <div class="business-info">
+                            <span class="business-category">Grocery Store</span>
+                            <h3>Qureshi Super Mart</h3>
+                            <div class="business-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Wadala East, Mumbai</span>
+                            </div>
+                            <p class="business-description">Complete halal grocery store. Fresh vegetables, fruits, spices, and imported products. Home delivery.</p>
+                            <div class="business-contact">
+                                <button class="contact-btn">
+                                    <i class="fas fa-phone"></i> Contact
+                                </button>
+                                <div class="business-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span style="color: #666; margin-left: 5px;">(4.5)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Card 5 -->
+                    <div class="business-card">
+                        <span class="business-badge halal">HALAL</span>
+                        <div class="business-image">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="business-info">
+                            <span class="business-category">Construction</span>
+                            <h3>Qureshi Builders & Contractors</h3>
+                            <div class="business-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Andheri West, Mumbai</span>
+                            </div>
+                            <p class="business-description">Civil construction, interior work, and property development. Licensed and experienced contractors.</p>
+                            <div class="business-contact">
+                                <button class="contact-btn">
+                                    <i class="fas fa-phone"></i> Contact
+                                </button>
+                                <div class="business-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span style="color: #666; margin-left: 5px;">(4.0)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Card 6 -->
+                    <div class="business-card">
+                        <span class="business-badge halal">HALAL</span>
+                        <span class="business-badge verified">VERIFIED</span>
+                        <div class="business-image">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="business-info">
+                            <span class="business-category">Transport</span>
+                            <h3>Qureshi Transport Services</h3>
+                            <div class="business-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Sewri, Mumbai</span>
+                            </div>
+                            <p class="business-description">Goods transport services across Mumbai. Tempo, truck, and container services available.</p>
+                            <div class="business-contact">
+                                <button class="contact-btn">
+                                    <i class="fas fa-phone"></i> Contact
+                                </button>
+                                <div class="business-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span style="color: #666; margin-left: 5px;">(5.0)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <a href="#" class="page-btn"><i class="fas fa-chevron-left"></i></a>
+                    <a href="#" class="page-btn active">1</a>
+                    <a href="#" class="page-btn">2</a>
+                    <a href="#" class="page-btn">3</a>
+                    <a href="#" class="page-btn">4</a>
+                    <a href="#" class="page-btn"><i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Add Your Business Section -->
+            <div class="add-business-section">
+                <h2><i class="fas fa-plus-circle"></i> Add Your Business</h2>
+                <p>Join our growing network of Qureshi entrepreneurs. List your business for FREE and reach thousands of community members.</p>
+                <button class="add-btn" id="addBusinessBtn">
+                    <i class="fas fa-store"></i> Register Your Business
+                </button>
+            </div>
+
+            <!-- Business Benefits -->
+            <div class="business-benefits">
+                <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary-color);">Benefits for Registered Businesses</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Support</h3>
+                        <p>Get preferential support from community members who prefer to buy from fellow Qureshi businesses.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Free Promotion</h3>
+                        <p>Your business gets featured in our newsletter, social media, and community events.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Networking</h3>
+                        <p>Connect with other business owners for partnerships, collaborations, and referrals.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Training & Support</h3>
+                        <p>Access to business workshops, financial advice, and Halal certification assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Address Section -->
+                <div class="footer-section address-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Registered Office</h3>
+                    <div class="address-details">
+                        <p><strong>Hindustani Jamat-ul-Quraish Mumbai</strong></p>
+                        <p>Haji Mohd. Yusuf Haji Sultan,</p>
+                        <p>Sulaiman Bldg, 29-29A,</p>
+                        <p>Shop No.3, Room No.3-A,</p>
+                        <p>Wanjawadi Lane, Mahim,</p>
+                        <p>Mumbai - 400016, Maharashtra</p>
+                        <p class="contact-info">
+                            <i class="fas fa-phone"></i> +91 22 2444 5678<br>
+                            <i class="fas fa-mobile-alt"></i> +91 98765 43210<br>
+                            <i class="fas fa-envelope"></i> business@hjqmumbai.org
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="footer-section links-section">
+                    <h3><i class="fas fa-link"></i> Business Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Add Your Business</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Business Guidelines</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Halal Certification</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Business Workshops</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Loan Assistance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Export Import Help</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Business Support -->
+                <div class="footer-section units-section">
+                    <h3><i class="fas fa-headset"></i> Business Support</h3>
+                    <div class="units-list">
+                        <div class="unit-item">
+                            <strong>Business Registration:</strong> Abdul Business Cell - 98765 43220
+                        </div>
+                        <div class="unit-item">
+                            <strong>Halal Certification:</strong> Ahmed Certification - 98765 43221
+                        </div>
+                        <div class="unit-item">
+                            <strong>Business Loans:</strong> Salim Finance - 98765 43222
+                        </div>
+                        <div class="unit-item">
+                            <strong>Legal Support:</strong> Rizwan Legal - 98765 43223
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social & Updates -->
+                <div class="footer-section social-section">
+                    <h3><i class="fas fa-share-alt"></i> Business Network</h3>
+                    <p>Join our business WhatsApp groups for updates and networking.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="newsletter">
+                        <h4><i class="fas fa-newspaper"></i> Business Newsletter</h4>
+                        <p>Subscribe for business opportunities</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your business email" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 Hindustani Jamat-ul-Quraish Mumbai. All Rights Reserved.</p>
+                    <p class="tagline">Promoting Tijarat (Business) for Economic Empowerment</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html">Business Privacy Policy</a> |
+                    <a href="terms.html">Business Terms</a> |
+                    <a href="sitemap.html">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Business Directory Specific JavaScript
+        
+        // Filter Businesses
+        const categorySelect = document.getElementById('category');
+        const areaSelect = document.getElementById('area');
+        const sortSelect = document.getElementById('sort');
+        const searchInput = document.querySelector('.search-input');
+        const searchBtn = document.querySelector('.search-btn');
+        const categoryCards = document.querySelectorAll('.category-card');
+        const businessCards = document.querySelectorAll('.business-card');
+        
+        // Search functionality
+        searchBtn.addEventListener('click', filterBusinesses);
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') filterBusinesses();
+        });
+        
+        // Filter change events
+        categorySelect.addEventListener('change', filterBusinesses);
+        areaSelect.addEventListener('change', filterBusinesses);
+        sortSelect.addEventListener('change', filterBusinesses);
+        
+        function filterBusinesses() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedCategory = categorySelect.value;
+            const selectedArea = areaSelect.value;
+            const sortBy = sortSelect.value;
+            
+            let filtered = Array.from(businessCards);
+            
+            // Filter by search term
+            if (searchTerm) {
+                filtered = filtered.filter(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('.business-description').textContent.toLowerCase();
+                    const category = card.querySelector('.business-category').textContent.toLowerCase();
+                    
+                    return title.includes(searchTerm) || 
+                           description.includes(searchTerm) || 
+                           category.includes(searchTerm);
+                });
+            }
+            
+            // Filter by category
+            if (selectedCategory) {
+                filtered = filtered.filter(card => {
+                    const cardCategory = card.querySelector('.business-category').textContent.toLowerCase();
+                    return cardCategory.includes(selectedCategory);
+                });
+            }
+            
+            // Filter by area
+            if (selectedArea) {
+                filtered = filtered.filter(card => {
+                    const location = card.querySelector('.business-location span').textContent.toLowerCase();
+                    return location.includes(selectedArea);
+                });
+            }
+            
+            // Sort results
+            filtered.sort((a, b) => {
+                switch(sortBy) {
+                    case 'rating':
+                        const ratingA = parseFloat(a.querySelector('.business-rating span').textContent.match(/[\d.]+/)[0]);
+                        const ratingB = parseFloat(b.querySelector('.business-rating span').textContent.match(/[\d.]+/)[0]);
+                        return ratingB - ratingA;
+                        
+                    case 'name':
+                        const nameA = a.querySelector('h3').textContent;
+                        const nameB = b.querySelector('h3').textContent;
+                        return nameA.localeCompare(nameB);
+                        
+                    case 'verified':
+                        const verifiedA = a.querySelector('.business-badge.verified') ? 1 : 0;
+                        const verifiedB = b.querySelector('.business-badge.verified') ? 1 : 0;
+                        return verifiedB - verifiedA;
+                        
+                    default: // newest (default order)
+                        return 0;
+                }
+            });
+            
+            // Update display
+            const businessGrid = document.getElementById('businessGrid');
+            businessGrid.innerHTML = '';
+            filtered.forEach(card => businessGrid.appendChild(card));
+            
+            // Update business count
+            updateBusinessCount(filtered.length);
+        }
+        
+        function updateBusinessCount(count) {
+            const countElement = document.querySelector('.business-count');
+            if (countElement) {
+                countElement.textContent = `${count} businesses found`;
+            }
+        }
+        
+        // Category card click
+        categoryCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = card.getAttribute('data-category');
+                categorySelect.value = category;
+                filterBusinesses();
+                
+                // Scroll to businesses section
+                document.querySelector('.business-listing').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Contact button functionality
+        document.querySelectorAll('.contact-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const businessName = this.closest('.business-card').querySelector('h3').textContent;
+                alert(`Contact details for ${businessName} will be displayed here. In the real website, this would show phone number and email.`);
+            });
+        });
+        
+        // Add Business Button
+        const addBusinessBtn = document.getElementById('addBusinessBtn');
+        if (addBusinessBtn) {
+            addBusinessBtn.addEventListener('click', () => {
+                // In real implementation, this would open a registration form
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2000;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background: white;
+                        padding: 30px;
+                        border-radius: 15px;
+                        max-width: 500px;
+                        width: 90%;
+                        max-height: 90vh;
+                        overflow-y: auto;
+                    ">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2 style="color: var(--primary-color); margin: 0;">Register Your Business</h2>
+                            <button id="closeModal" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666;">×</button>
+                        </div>
+                        <p style="margin-bottom: 20px; color: #666;">Thank you for your interest! Our business registration team will contact you within 24 hours.</p>
+                        
+                        <form id="businessForm" style="display: flex; flex-direction: column; gap: 15px;">
+                            <input type="text" placeholder="Business Name" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <input type="text" placeholder="Owner Name" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <input type="tel" placeholder="Phone Number" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <input type="email" placeholder="Email Address" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <select required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; background: white;">
+                                <option value="">Select Business Category</option>
+                                <option>Meat & Poultry</option>
+                                <option>Restaurant</option>
+                                <option>Leather Goods</option>
+                                <option>Grocery Store</option>
+                                <option>Other</option>
+                            </select>
+                            <textarea placeholder="Business Address" rows="3" style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;"></textarea>
+                            <button type="submit" style="background: var(--primary-color); color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.3s;">
+                                Submit Registration Request
+                            </button>
+                        </form>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Close modal
+                modal.querySelector('#closeModal').addEventListener('click', () => {
+                    document.body.removeChild(modal);
+                });
+                
+                // Form submission
+                modal.querySelector('#businessForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Registration request submitted! Our team will contact you soon.');
+                    document.body.removeChild(modal);
+                });
+                
+                // Close on outside click
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                });
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add business count display
+            const listingHeader = document.querySelector('.listing-header h3');
+            if (listingHeader) {
+                const countSpan = document.createElement('span');
+                countSpan.className = 'business-count';
+                countSpan.style.cssText = 'font-size: 14px; color: #666; margin-left: 10px; font-weight: normal;';
+                countSpan.textContent = `(${businessCards.length} businesses)`;
+                listingHeader.appendChild(countSpan);
+            }
+        });
+    </script>
+</body>
+</html>

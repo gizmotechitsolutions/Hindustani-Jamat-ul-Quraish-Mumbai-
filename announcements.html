@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | HJQM Mumbai - Coming Soon</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional Styles for Coming Soon Page */
+        .page-header {
+            padding: 60px 0 30px;
+            background: linear-gradient(135deg, #1a5fb4 0%, #2ec27e 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .coming-soon {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .coming-soon-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .coming-soon-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 48px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(26, 95, 180, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(26, 95, 180, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(26, 95, 180, 0);
+            }
+        }
+        
+        .coming-soon h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .coming-soon p {
+            color: #666;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            text-align: left;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feature-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-item p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 100px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .countdown-label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .notify-form {
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        
+        .form-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.1);
+        }
+        
+        .form-submit {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-submit:hover {
+            background: #154b8a;
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f7f0 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .contact-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-method:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .contact-method i {
+            font-size: 20px;
+        }
+        
+        .social-links-coming {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link-coming {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link-coming:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .coming-soon-content {
+                padding: 30px 20px;
+            }
+            
+            .coming-soon h2 {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .form-group {
+                flex-direction: column;
+            }
+            
+            .contact-methods {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .coming-soon-icon {
+                width: 100px;
+                height: 100px;
+                font-size: 36px;
+            }
+            
+            .coming-soon h2 {
+                font-size: 1.8rem;
+            }
+            
+            .features-preview {
+                grid-template-columns: 1fr;
+            }
+            
+            .countdown {
+                gap: 8px;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                padding: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Marquee Announcement Bar -->
+    <div class="marquee-bar">
+        <div class="container">
+            <div class="marquee-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>Important:</span>
+            </div>
+            <div class="marquee-content">
+                <marquee behavior="scroll" direction="left" scrollamount="3">
+                    • Announcements Page Coming Soon • Stay Tuned for Community Updates • Emergency Contacts Active 24/7 • Follow Social Media for Latest News
+                </marquee>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>HJQM</h1>
+                    <p>Hindustani Jamat-ul-Quraish Mumbai</p>
+                </div>
+            </div>
+
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <div class="current-language" id="currentLang">
+                    <i class="fas fa-globe"></i>
+                    <span>English</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="language-dropdown" id="languageDropdown">
+                    <div class="lang-option" data-lang="en">
+                        <i class="fas fa-check"></i>
+                        <span>English</span>
+                    </div>
+                    <div class="lang-option" data-lang="hi">
+                        <i class="fas fa-language"></i>
+                        <span>हिंदी (Hindi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="mr">
+                        <i class="fas fa-language"></i>
+                        <span>मराठी (Marathi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="ur">
+                        <i class="fas fa-language"></i>
+                        <span>اردو (Urdu)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                <li><a href="announcements.html" class="active"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+                <li><a href="services.html"><i class="fas fa-hands-helping"></i> Services</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="business.html"><i class="fas fa-store"></i> Business Directory</a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education Help</a></li>
+                <li><a href="obituary.html"><i class="fas fa-pray"></i> Obituary</a></li>
+                <li><a href="quran.html"><i class="fas fa-quran"></i> Quran & Hadith</a></li>
+                <li><a href="contact.html"><i class="fas fa-address-book"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-bullhorn"></i> Community Announcements</h1>
+            <p>Important updates, news, and notifications for our community members</p>
+        </div>
+    </section>
+
+    <!-- Coming Soon Section -->
+    <section class="coming-soon">
+        <div class="container">
+            <div class="coming-soon-content">
+                <div class="coming-soon-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                
+                <h2>Announcements Page Coming Soon!</h2>
+                <p>We're working hard to bring you a comprehensive announcements system that will keep you updated with all community news, events, and important information.</p>
+                
+                <!-- Countdown Timer -->
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+                
+                <!-- Features Preview -->
+                <div class="features-preview">
+                    <div class="feature-item">
+                        <h4><i class="fas fa-bell"></i> Real-time Updates</h4>
+                        <p>Get instant notifications about community events, funerals, marriages, and important news.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4><i class="fas fa-calendar-alt"></i> Event Calendar</h4>
+                        <p>View all upcoming community events in an organized calendar with reminders.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4><i class="fas fa-map-marker-alt"></i> Area-wise News</h4>
+                        <p>Filter announcements by your area (Mahim, Parel, Wadala, Dharavi, etc.)</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4><i class="fas fa-language"></i> Multi-language</h4>
+                        <p>Read announcements in English, Hindi, Marathi, Urdu, and Roman Hindi.</p>
+                    </div>
+                </div>
+                
+                <!-- Notification Form -->
+                <div class="notify-form">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;">Notify Me When Launched</h3>
+                    <form id="notifyForm">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Your Name" required>
+                            <input type="email" class="form-input" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane"></i> Get Notified
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <h4>For Urgent Announcements Contact:</h4>
+                    <div class="contact-methods">
+                        <a href="tel:+912224445678" class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 22 2444 5678</span>
+                        </a>
+                        <a href="https://wa.me/919876543210" class="contact-method">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+91 98765 43210</span>
+                        </a>
+                        <a href="mailto:info@hjqmumbai.org" class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@hjqmumbai.org</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="social-links-coming">
+                    <a href="#" class="social-link-coming">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link-coming">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link-coming">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-link-coming">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Address Section -->
+                <div class="footer-section address-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Registered Office</h3>
+                    <div class="address-details">
+                        <p><strong>Hindustani Jamat-ul-Quraish Mumbai</strong></p>
+                        <p>Haji Mohd. Yusuf Haji Sultan,</p>
+                        <p>Sulaiman Bldg, 29-29A,</p>
+                        <p>Shop No.3, Room No.3-A,</p>
+                        <p>Wanjawadi Lane, Mahim,</p>
+                        <p>Mumbai - 400016, Maharashtra</p>
+                        <p class="contact-info">
+                            <i class="fas fa-phone"></i> +91 22 2444 5678<br>
+                            <i class="fas fa-mobile-alt"></i> +91 98765 43210<br>
+                            <i class="fas fa-envelope"></i> info@hjqmumbai.org
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="footer-section links-section">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                        <li><a href="business.html"><i class="fas fa-chevron-right"></i> Business Directory</a></li>
+                        <li><a href="education.html"><i class="fas fa-chevron-right"></i> Education Help</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Emergency Contacts -->
+                <div class="footer-section units-section">
+                    <h3><i class="fas fa-headset"></i> Emergency Contacts</h3>
+                    <div class="units-list">
+                        <div class="unit-item">
+                            <strong>Medical Emergency:</strong> 98765 43299
+                        </div>
+                        <div class="unit-item">
+                            <strong>Funeral Assistance:</strong> 98765 43298
+                        </div>
+                        <div class="unit-item">
+                            <strong>Legal Help:</strong> 98765 43297
+                        </div>
+                        <div class="unit-item">
+                            <strong>General Help:</strong> 98765 43210
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social & Updates -->
+                <div class="footer-section social-section">
+                    <h3><i class="fas fa-share-alt"></i> Stay Connected</h3>
+                    <p>Follow us for announcements and updates.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="newsletter">
+                        <h4><i class="fas fa-newspaper"></i> Newsletter</h4>
+                        <p>Subscribe for community updates</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 Hindustani Jamat-ul-Quraish Mumbai. All Rights Reserved.</p>
+                    <p class="tagline">Community Announcements Page - Coming Soon!</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html">Privacy Policy</a> |
+                    <a href="terms.html">Terms of Service</a> |
+                    <a href="sitemap.html">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Announcements Page Specific JavaScript
+        
+        // Countdown Timer
+        function updateCountdown() {
+            // Set launch date (30 days from now)
+            const launchDate = new Date();
+            launchDate.setDate(launchDate.getDate() + 30);
+            launchDate.setHours(0, 0, 0, 0);
+            
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+            
+            // Calculate days, hours, minutes, seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Update display
+            document.getElementById("days").textContent = days.toString().padStart(2, '0');
+            document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+            
+            // If countdown is over
+            if (distance < 0) {
+                clearInterval(countdownTimer);
+                document.querySelector(".countdown").innerHTML = "<h3 style='color: var(--primary-color);'>Launched!</h3>";
+            }
+        }
+        
+        // Update countdown every second
+        const countdownTimer = setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Notify Form Submission
+        const notifyForm = document.getElementById('notifyForm');
+        if (notifyForm) {
+            notifyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = this.querySelector('input[type="text"]').value;
+                const email = this.querySelector('input[type="email"]').value;
+                
+                if (!name || !email) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+                
+                if (!validateEmail(email)) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+                
+                // In real implementation, this would send data to server
+                alert(`Thank you ${name}! We'll notify you at ${email} when the announcements page is launched.`);
+                
+                // Reset form
+                this.reset();
+            });
+        }
+        
+        // Email validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Newsletter form
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                
+                if (email && validateEmail(email)) {
+                    alert('Thank you for subscribing to our newsletter!');
+                    this.reset();
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+        }
+        
+        // Contact methods click handlers
+        document.querySelectorAll('.contact-method').forEach(method => {
+            method.addEventListener('click', function(e) {
+                if (this.href.includes('tel:')) {
+                    e.preventDefault();
+                    const phoneNumber = this.textContent.trim();
+                    if (confirm(`Call ${phoneNumber}?`)) {
+                        alert(`In the mobile app, this would call ${phoneNumber}. On website, please note the number.`);
+                    }
+                }
+            });
+        });
+        
+        // Social links hover effects
+        document.querySelectorAll('.social-link-coming').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.1)';
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Add floating animation to coming soon icon
+        const icon = document.querySelector('.coming-soon-icon');
+        if (icon) {
+            let floating = true;
+            let position = 0;
+            let direction = 1;
+            
+            function floatIcon() {
+                if (!floating) return;
+                
+                position += direction * 0.5;
+                if (position > 5) direction = -1;
+                if (position < -5) direction = 1;
+                
+                icon.style.transform = `translateY(${position}px)`;
+                requestAnimationFrame(floatIcon);
+            }
+            
+            floatIcon();
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update copyright year
+            const yearSpan = document.querySelector('.copyright-year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+            
+            // Add smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+            
+            .feature-item {
+                transition: all 0.3s ease;
+            }
+            
+            .feature-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            
+            .contact-method {
+                transition: all 0.3s ease;
+            }
+            
+            .contact-method:hover {
+                transform: translateY(-2px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

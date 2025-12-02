@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Services | HJQM Mumbai - Assistance & Support</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional Styles for Services Page */
+        .page-header {
+            padding: 60px 0 30px;
+            background: linear-gradient(135deg, #1a5fb4 0%, #2ec27e 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .services-main {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+        
+        /* Services Stats */
+        .services-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0 50px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        /* Emergency Help Section */
+        .emergency-section {
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .emergency-banner {
+            background: linear-gradient(135deg, var(--danger-color), #e55c5c);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 20px rgba(192, 28, 40, 0.2);
+        }
+        
+        .emergency-icon {
+            font-size: 48px;
+            flex-shrink: 0;
+        }
+        
+        .emergency-content {
+            flex: 1;
+        }
+        
+        .emergency-content h3 {
+            margin-bottom: 10px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .emergency-hotline {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .hotline-number {
+            background: white;
+            color: var(--danger-color);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hotline-number i {
+            font-size: 1.2rem;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .service-header h3 {
+            font-size: 1.3rem;
+            margin: 0;
+            color: white;
+        }
+        
+        .service-body {
+            padding: 25px;
+        }
+        
+        .service-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .service-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #154b8a;
+        }
+        
+        .btn-secondary {
+            background: #f0f7ff;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* Marriage Bureau Section */
+        .marriage-bureau {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e6f7f0 100%);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+        }
+        
+        .marriage-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .marriage-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .marriage-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+        }
+        
+        .feature-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Legal Aid Section */
+        .legal-aid {
+            margin: 50px 0;
+        }
+        
+        .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .legal-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .legal-category {
+            display: inline-block;
+            background: #f0f7ff;
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .legal-card h4 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .lawyer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .lawyer-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .lawyer-details h5 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .lawyer-contact {
+            color: #666;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Quick Help Form */
+        .quick-help-form {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .form-btn {
+            padding: 15px 40px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-submit {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .btn-submit:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-reset {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-reset:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        /* Service Request Modal */
+        .request-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .emergency-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .emergency-hotline {
+                justify-content: center;
+            }
+            
+            .hotline-number {
+                font-size: 1.3rem;
+                padding: 10px 20px;
+            }
+            
+            .services-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .marriage-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .legal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .marriage-bureau,
+            .quick-help-form {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .services-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-actions {
+                flex-direction: column;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .emergency-icon {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Marquee Announcement Bar -->
+    <div class="marquee-bar">
+        <div class="container">
+            <div class="marquee-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>Service Updates:</span>
+            </div>
+            <div class="marquee-content">
+                <marquee behavior="scroll" direction="left" scrollamount="3">
+                    • Emergency Helpline Active 24/7 • Marriage Bureau Registration Open • Free Legal Aid Every Saturday • Job Assistance Forms Available • Medical Help Contact Numbers Updated
+                </marquee>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>HJQM</h1>
+                    <p>Hindustani Jamat-ul-Quraish Mumbai</p>
+                </div>
+            </div>
+
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <div class="current-language" id="currentLang">
+                    <i class="fas fa-globe"></i>
+                    <span>English</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="language-dropdown" id="languageDropdown">
+                    <div class="lang-option" data-lang="en">
+                        <i class="fas fa-check"></i>
+                        <span>English</span>
+                    </div>
+                    <div class="lang-option" data-lang="hi">
+                        <i class="fas fa-language"></i>
+                        <span>हिंदी (Hindi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="mr">
+                        <i class="fas fa-language"></i>
+                        <span>मराठी (Marathi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="ur">
+                        <i class="fas fa-language"></i>
+                        <span>اردو (Urdu)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                <li><a href="announcements.html"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+                <li><a href="services.html" class="active"><i class="fas fa-hands-helping"></i> Services</a></li>
+                <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                <li><a href="business.html"><i class="fas fa-store"></i> Business Directory</a></li>
+                <li><a href="education.html"><i class="fas fa-graduation-cap"></i> Education Help</a></li>
+                <li><a href="obituary.html"><i class="fas fa-pray"></i> Obituary</a></li>
+                <li><a href="quran.html"><i class="fas fa-quran"></i> Quran & Hadith</a></li>
+                <li><a href="contact.html"><i class="fas fa-address-book"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-hands-helping"></i> Community Services</h1>
+            <p>Comprehensive support and assistance for all members of our Qureshi community in times of need</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="services-main">
+        <div class="container">
+            <!-- Services Statistics -->
+            <div class="services-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Emergency Help Available</span>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <span class="stat-number">250+</span>
+                    <span class="stat-label">Marriages Facilitated</span>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <span class="stat-number">150+</span>
+                    <span class="stat-label">Legal Cases Resolved</span>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Jobs Secured</span>
+                </div>
+            </div>
+
+            <!-- Emergency Help Section -->
+            <section class="emergency-section" id="emergency">
+                <div class="emergency-banner">
+                    <div class="emergency-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="emergency-content">
+                        <h3>Emergency Help Available 24/7</h3>
+                        <p>Immediate assistance for medical emergencies, financial crises, and urgent situations. Our volunteers are ready to help anytime.</p>
+                        <div class="emergency-hotline">
+                            <div class="hotline-number">
+                                <i class="fas fa-phone"></i> +91 98765 43299
+                            </div>
+                            <div class="hotline-number">
+                                <i class="fas fa-phone"></i> +91 22 2444 9999
+                            </div>
+                            <div style="color: rgba(255,255,255,0.9); font-size: 14px;">
+                                Available in all Mumbai areas: Mahim, Parel, Wadala, Dharavi, Andheri, Sewri
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Services Grid -->
+            <div class="services-grid">
+                <!-- Emergency Medical Help -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Emergency Medical Help</h3>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-description">Immediate medical assistance including ambulance service, hospital admissions, and financial support for medical expenses.</p>
+                        
+                        <ul class="service-features">
+                            <li>24/7 Ambulance Service</li>
+                            <li>Hospital Admission Support</li>
+                            <li>Medical Bill Assistance</li>
+                            <li>Blood Donation Coordination</li>
+                            <li>Doctor Referrals</li>
+                        </ul>
+                        
+                        <div class="service-actions">
+                            <button class="action-btn btn-primary" onclick="requestService('Emergency Medical Help')">
+                                <i class="fas fa-phone"></i> Request Help
+                            </button>
+                            <button class="action-btn btn-secondary" onclick="viewDetails('Emergency Medical Help')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Financial Assistance -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h3>Financial Assistance</h3>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-description">Financial support during crises, interest-free loans, and assistance with government schemes and applications.</p>
+                        
+                        <ul class="service-features">
+                            <li>Interest-Free Emergency Loans</li>
+                            <li>Zakat Distribution</li>
+                            <li>Government Scheme Assistance</li>
+                            <li>Business Loan Guidance</li>
+                            <li>Debt Relief Support</li>
+                        </ul>
+                        
+                        <div class="service-actions">
+                            <button class="action-btn btn-primary" onclick="requestService('Financial Assistance')">
+                                <i class="fas fa-file-alt"></i> Apply Now
+                            </button>
+                            <button class="action-btn btn-secondary" onclick="viewDetails('Financial Assistance')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Marriage Bureau -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Marriage Bureau</h3>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-description">Matchmaking service within the Qureshi community with proper verification and guidance for simple marriages.</p>
+                        
+                        <ul class="service-features">
+                            <li>Verified Profiles Only</li>
+                            <li>Mass Marriage Programs</li>
+                            <li>Marriage Counseling</li>
+                            <li>Wedding Planning Assistance</li>
+                            <li>Dowry-Free Marriages</li>
+                        </ul>
+                        
+                        <div class="service-actions">
+                            <button class="action-btn btn-primary" onclick="requestService('Marriage Bureau')">
+                                <i class="fas fa-user-plus"></i> Register
+                            </button>
+                            <button class="action-btn btn-secondary" onclick="viewDetails('Marriage Bureau')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job Assistance -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Job Assistance</h3>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-description">Employment support, job placements, resume building, and interview preparation for community youth.</p>
+                        
+                        <ul class="service-features">
+                            <li>Job Placements</li>
+                            <li>Resume Building</li>
+                            <li>Interview Preparation</li>
+                            <li>Skill Training Programs</li>
+                            <li>Business Startup Guidance</li>
+                        </ul>
+                        
+                        <div class="service-actions">
+                            <button class="action-btn btn-primary" onclick="requestService('Job Assistance')">
+                                <i class="fas fa-search"></i> Find Jobs
+                            </button>
+                            <button class="action-btn btn-secondary" onclick="viewDetails('Job Assistance')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Legal Aid -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h3>Legal Aid</h3>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-description">Free legal advice, documentation assistance, and representation for community members in need.</p>
+                        
+                        <ul class="service-features">
+                            <li>Free Legal Consultations</li>
+                            <li>Documentation Help</li>
+                            <li>Court Case Support</li>
+                            <li>Property Dispute Resolution</li>
+                            <li>Family Law Assistance</li>
+                        </ul>
+                        
+                        <div class="service-actions">
+                            <button class="action-btn btn-primary" onclick="requestService('Legal Aid')">
+                                <i class="fas fa-balance-scale"></i> Get Help
+                            </button>
+                            <button class="action-btn btn-secondary" onclick="viewDetails('Legal Aid')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Funeral Assistance -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                        <h3>Funeral Assistance</h3>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-description">Complete support for funeral arrangements, burial procedures, and bereavement assistance.</p>
+                        
+                        <ul class="service-features">
+                            <li>Janaza Arrangements</li>
+                            <li>Burial Ground Assistance</li>
+                            <li>Financial Support</li>
+                            <li>Transportation Help</li>
+                            <li>Grieving Family Support</li>
+                        </ul>
+                        
+                        <div class="service-actions">
+                            <button class="action-btn btn-primary" onclick="requestService('Funeral Assistance')">
+                                <i class="fas fa-hands-helping"></i> Request Help
+                            </button>
+                            <button class="action-btn btn-secondary" onclick="viewDetails('Funeral Assistance')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marriage Bureau Details -->
+            <section class="marriage-bureau">
+                <div class="marriage-header">
+                    <h2><i class="fas fa-heart"></i> Community Marriage Bureau</h2>
+                    <p>Promoting simple, dowry-free marriages within our community</p>
+                </div>
+                
+                <div class="marriage-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h4>Verified Profiles</h4>
+                        <p>All profiles verified by community representatives for authenticity and safety.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Mass Marriages</h4>
+                        <p>Organize collective weddings to reduce expenses and promote community bonding.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Counseling</h4>
+                        <p>Pre-marital counseling and guidance for successful married life.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h4>No Dowry Policy</h4>
+                        <p>Strictly promote and support dowry-free marriages within the community.</p>
+                    </div>
+                </div>
+                
+                <div class="service-actions" style="justify-content: center; margin-top: 30px;">
+                    <button class="action-btn btn-primary" onclick="registerMarriage()" style="padding: 15px 40px;">
+                        <i class="fas fa-user-plus"></i> Register for Marriage Bureau
+                    </button>
+                </div>
+            </section>
+
+            <!-- Legal Aid Details -->
+            <section class="legal-aid">
+                <h2 style="color: var(--primary-color); margin-bottom: 30px; text-align: center;">Legal Aid Services</h2>
+                
+                <div class="legal-grid">
+                    <div class="legal-card">
+                        <span class="legal-category">FAMILY LAW</span>
+                        <h4>Marriage & Divorce Cases</h4>
+                        <p>Legal assistance for marriage registration, divorce proceedings, maintenance cases, and child custody matters.</p>
+                        <div class="lawyer-info">
+                            <div class="lawyer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="lawyer-details">
+                                <h5>Adv. Ahmed Khan</h5>
+                                <div class="lawyer-contact">
+                                    <i class="fas fa-phone"></i> +91 98765 43240
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="legal-card">
+                        <span class="legal-category">PROPERTY LAW</span>
+                        <h4>Property Disputes</h4>
+                        <p>Help with property documentation, inheritance issues, land disputes, and tenant-landlord matters.</p>
+                        <div class="lawyer-info">
+                            <div class="lawyer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="lawyer-details">
+                                <h5>Adv. Salim Sheikh</h5>
+                                <div class="lawyer-contact">
+                                    <i class="fas fa-phone"></i> +91 98765 43241
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="legal-card">
+                        <span class="legal-category">CRIMINAL LAW</span>
+                        <h4>Criminal Cases</h4>
+                        <p>Legal representation and guidance in criminal matters, bail applications, and court procedures.</p>
+                        <div class="lawyer-info">
+                            <div class="lawyer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="lawyer-details">
+                                <h5>Adv. Rizwan Ahmed</h5>
+                                <div class="lawyer-contact">
+                                    <i class="fas fa-phone"></i> +91 98765 43242
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Help Form -->
+            <section class="quick-help-form">
+                <div class="form-header">
+                    <h2><i class="fas fa-question-circle"></i> Need Immediate Help?</h2>
+                    <p>Fill this quick form and our team will contact you within 2 hours</p>
+                </div>
+                
+                <form id="quickHelpForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="helpName">Full Name *</label>
+                            <input type="text" id="helpName" class="form-control" placeholder="Your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="helpPhone">Phone Number *</label>
+                            <input type="tel" id="helpPhone" class="form-control" placeholder="Your phone number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="helpArea">Area/Location *</label>
+                            <select id="helpArea" class="form-control" required>
+                                <option value="">Select your area</option>
+                                <option>Mahim</option>
+                                <option>Parel</option>
+                                <option>Wadala</option>
+                                <option>Dharavi</option>
+                                <option>Andheri</option>
+                                <option>Sewri</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="helpType">Type of Help Needed *</label>
+                            <select id="helpType" class="form-control" required>
+                                <option value="">Select service</option>
+                                <option>Emergency Medical Help</option>
+                                <option>Financial Assistance</option>
+                                <option>Marriage Bureau</option>
+                                <option>Job Assistance</option>
+                                <option>Legal Aid</option>
+                                <option>Funeral Assistance</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="helpDescription">Brief Description *</label>
+                        <textarea id="helpDescription" class="form-control" rows="3" placeholder="Briefly describe what help you need..." required></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="form-btn btn-submit">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                        <button type="reset" class="form-btn btn-reset">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- Service Request Modal -->
+    <div class="request-modal" id="requestModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h2 style="color: var(--primary-color); margin-bottom: 25px;" id="modalTitle">Service Request</h2>
+            
+            <form id="serviceRequestForm">
+                <div class="form-group">
+                    <label for="serviceName">Full Name *</label>
+                    <input type="text" id="serviceName" class="form-control" required style="border: 2px solid #e0e0e0; color: #333;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="servicePhone">Phone Number *</label>
+                    <input type="tel" id="servicePhone" class="form-control" required style="border: 2px solid #e0e0e0; color: #333;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceEmail">Email Address</label>
+                    <input type="email" id="serviceEmail" class="form-control" style="border: 2px solid #e0e0e0; color: #333;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceType">Service Type *</label>
+                    <select id="serviceType" class="form-control" required style="border: 2px solid #e0e0e0; color: #333; background: white;">
+                        <option value="">Select service</option>
+                        <option>Emergency Medical Help</option>
+                        <option>Financial Assistance</option>
+                        <option>Marriage Bureau</option>
+                        <option>Job Assistance</option>
+                        <option>Legal Aid</option>
+                        <option>Funeral Assistance</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceUrgency">Urgency Level *</label>
+                    <select id="serviceUrgency" class="form-control" required style="border: 2px solid #e0e0e0; color: #333; background: white;">
+                        <option value="">Select urgency</option>
+                        <option>Emergency (Need within 1 hour)</option>
+                        <option>Urgent (Need within 24 hours)</option>
+                        <option>Normal (Can wait few days)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceDetails">Details *</label>
+                    <textarea id="serviceDetails" class="form-control" rows="4" required style="border: 2px solid #e0e0e0; color: #333;"></textarea>
+                </div>
+                
+                <div class="service-actions" style="margin-top: 30px;">
+                    <button type="button" class="action-btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="action-btn btn-primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Address Section -->
+                <div class="footer-section address-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Services Office</h3>
+                    <div class="address-details">
+                        <p><strong>HJQM Services Cell</strong></p>
+                        <p>Haji Mohd. Yusuf Haji Sultan,</p>
+                        <p>Sulaiman Bldg, 29-29A,</p>
+                        <p>Shop No.3, Room No.3-A,</p>
+                        <p>Wanjawadi Lane, Mahim,</p>
+                        <p>Mumbai - 400016, Maharashtra</p>
+                        <p class="contact-info">
+                            <i class="fas fa-phone"></i> +91 22 2444 5678 (Ext. 4)<br>
+                            <i class="fas fa-mobile-alt"></i> +91 98765 43299 (Emergency)<br>
+                            <i class="fas fa-envelope"></i> services@hjqmumbai.org
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Service Links -->
+                <div class="footer-section links-section">
+                    <h3><i class="fas fa-link"></i> Service Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#emergency"><i class="fas fa-chevron-right"></i> Emergency Help</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Marriage Bureau</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Legal Aid</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Job Assistance</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Financial Help</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Funeral Assistance</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Service Support -->
+                <div class="footer-section units-section">
+                    <h3><i class="fas fa-headset"></i> Service Support</h3>
+                    <div class="units-list">
+                        <div class="unit-item">
+                            <strong>Emergency Help:</strong> Ahmed Emergency - 98765 43299
+                        </div>
+                        <div class="unit-item">
+                            <strong>Marriage Bureau:</strong> Salim Marriage - 98765 43300
+                        </div>
+                        <div class="unit-item">
+                            <strong>Legal Aid:</strong> Rizwan Legal - 98765 43301
+                        </div>
+                        <div class="unit-item">
+                            <strong>Job Assistance:</strong> Fatima Jobs - 98765 43302
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social & Updates -->
+                <div class="footer-section social-section">
+                    <h3><i class="fas fa-share-alt"></i> Service Updates</h3>
+                    <p>Follow us for service announcements and updates.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link youtube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="newsletter">
+                        <h4><i class="fas fa-newspaper"></i> Service Alerts</h4>
+                        <p>Subscribe for service updates</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email" required>
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 Hindustani Jamat-ul-Quraish Mumbai. All Rights Reserved.</p>
+                    <p class="tagline">Serving Our Community in Times of Need</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html">Service Privacy Policy</a> |
+                    <a href="terms.html">Terms of Service</a> |
+                    <a href="sitemap.html">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Services Page Specific JavaScript
+        
+        // Modal Functions
+        const requestModal = document.getElementById('requestModal');
+        const modalTitle = document.getElementById('modalTitle');
+        
+        function openModal(serviceName) {
+            if (serviceName) modalTitle.textContent = serviceName + ' Request';
+            requestModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Set service type in form
+            const serviceTypeSelect = document.getElementById('serviceType');
+            if (serviceTypeSelect) {
+                for (let option of serviceTypeSelect.options) {
+                    if (option.text === serviceName) {
+                        option.selected = true;
+                        break;
+                    }
+                }
+            }
+        }
+        
+        function closeModal() {
+            requestModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        requestModal.addEventListener('click', (e) => {
+            if (e.target === requestModal) closeModal();
+        });
+        
+        // Request Service
+        function requestService(serviceName) {
+            openModal(serviceName);
+        }
+        
+        // View Service Details
+        function viewDetails(serviceName) {
+            const details = {
+                'Emergency Medical Help': `Details for Emergency Medical Help:\n\n• 24/7 Ambulance Service across Mumbai\n• Hospital admission support with community doctors\n• Financial assistance for medical bills\n• Blood donation coordination network\n• Emergency contact numbers available in all areas`,
+                
+                'Financial Assistance': `Details for Financial Assistance:\n\n• Interest-free emergency loans up to ₹50,000\n• Zakat distribution during Ramadan\n• Assistance with government schemes (Ayushman Bharat, etc.)\n• Business loan guidance and guarantor support\n• Debt consolidation and relief programs`,
+                
+                'Marriage Bureau': `Details for Marriage Bureau:\n\n• Verified profiles only (community verification)\n• Mass marriage programs to reduce expenses\n• Pre-marital counseling sessions\n• Wedding planning assistance\n• Strict no-dowry policy enforcement`,
+                
+                'Job Assistance': `Details for Job Assistance:\n\n• Job placements in community businesses\n• Professional resume building service\n• Mock interview preparation\n• Skill training programs (computer, language, etc.)\n• Business startup guidance and mentorship`,
+                
+                'Legal Aid': `Details for Legal Aid:\n\n• Free legal consultations every Saturday\n• Documentation assistance (property, marriage, etc.)\n• Court case support and representation\n• Property dispute resolution\n• Family law assistance and counseling`,
+                
+                'Funeral Assistance': `Details for Funeral Assistance:\n\n• Complete Janaza arrangements\n• Burial ground booking assistance\n• Financial support for funeral expenses\n• Transportation arrangements\n• Grieving family support system`
+            };
+            
+            alert(details[serviceName] || `Detailed information about ${serviceName} will be shown here.`);
+        }
+        
+        // Register for Marriage Bureau
+        function registerMarriage() {
+            const marriageModal = document.createElement('div');
+            marriageModal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 2000;
+                padding: 20px;
+            `;
+            
+            marriageModal.innerHTML = `
+                <div style="
+                    background: white;
+                    padding: 30px;
+                    border-radius: 15px;
+                    max-width: 500px;
+                    width: 100%;
+                    max-height: 90vh;
+                    overflow-y: auto;
+                ">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="color: var(--primary-color); margin: 0;">Marriage Bureau Registration</h2>
+                        <button onclick="this.closest('div[style]').remove()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666;">×</button>
+                    </div>
+                    
+                    <p style="color: #666; margin-bottom: 20px;">Register for our community marriage bureau. All information is kept confidential.</p>
+                    
+                    <form id="marriageForm" style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <input type="text" placeholder="Full Name" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <input type="number" placeholder="Age" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        </div>
+                        
+                        <select required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; background: white;">
+                            <option value="">Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                        
+                        <input type="text" placeholder="Profession/Occupation" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        
+                        <input type="text" placeholder="Education Qualification" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        
+                        <input type="text" placeholder="Family Details" style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        
+                        <input type="text" placeholder="Expectations" style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        
+                        <input type="tel" placeholder="Phone Number" required style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        
+                        <input type="email" placeholder="Email Address" style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        
+                        <div style="display: flex; gap: 10px; align-items: flex-start;">
+                            <input type="checkbox" id="terms" required style="margin-top: 2px;">
+                            <label for="terms" style="color: #666; font-size: 14px;">
+                                I agree to the terms and conditions of the marriage bureau and confirm all information is accurate
+                            </label>
+                        </div>
+                        
+                        <button type="submit" style="background: var(--primary-color); color: white; border: none; padding: 15px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px;">
+                            Submit Registration
+                        </button>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(marriageModal);
+            
+            // Form submission
+            marriageModal.querySelector('#marriageForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for registering with our Marriage Bureau! Our representative will contact you within 48 hours for verification.');
+                marriageModal.remove();
+            });
+        }
+        
+        // Quick Help Form Submission
+        const quickHelpForm = document.getElementById('quickHelpForm');
+        if (quickHelpForm) {
+            quickHelpForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('helpName').value;
+                const helpType = document.getElementById('helpType').value;
+                
+                if (!name || !helpType) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                alert(`Thank you ${name}!\n\nYour request for ${helpType} has been submitted successfully.\n\nOur team will contact you within 2 hours.`);
+                
+                // Reset form
+                this.reset();
+            });
+        }
+        
+        // Service Request Form Submission
+        const serviceRequestForm = document.getElementById('serviceRequestForm');
+        if (serviceRequestForm) {
+            serviceRequestForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('serviceName').value;
+                const serviceType = document.getElementById('serviceType').value;
+                const urgency = document.getElementById('serviceUrgency').value;
+                
+                if (!name || !serviceType || !urgency) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+                
+                let responseTime = '';
+                if (urgency.includes('Emergency')) responseTime = 'within 1 hour';
+                else if (urgency.includes('Urgent')) responseTime = 'within 24 hours';
+                else responseTime = 'within 3 days';
+                
+                alert(`Thank you ${name}!\n\nYour ${serviceType} request has been submitted with ${urgency} priority.\n\nOur team will contact you ${responseTime}.`);
+                
+                // Reset form and close modal
+                this.reset();
+                closeModal();
+            });
+        }
+        
+        // Emergency hotline click to call
+        document.querySelectorAll('.hotline-number').forEach(number => {
+            number.addEventListener('click', function() {
+                const phoneNumber = this.textContent.match(/\d+/g).join('');
+                if (confirm(`Call emergency helpline: ${phoneNumber}?`)) {
+                    // In real implementation, this would initiate phone call
+                    alert(`In the mobile app, this would call ${phoneNumber}. On website, please note the number.`);
+                }
+            });
+        });
+        
+        // Lawyer contact click
+        document.querySelectorAll('.lawyer-contact').forEach(contact => {
+            contact.addEventListener('click', function() {
+                const phoneNumber = this.textContent.match(/\d+/g).join('');
+                const lawyerName = this.closest('.lawyer-details').querySelector('h5').textContent;
+                
+                if (confirm(`Contact ${lawyerName} at ${phoneNumber}?`)) {
+                    alert(`In the mobile app, this would call ${phoneNumber}. On website, please note the number.`);
+                }
+            });
+        });
+        
+        // Initialize services page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Newsletter form
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('input[type="email"]').value;
+                    
+                    if (email && email.includes('@')) {
+                        alert('Subscribed to service updates!');
+                        this.reset();
+                    } else {
+                        alert('Please enter a valid email address.');
+                    }
+                });
+            }
+            
+            // Smooth scrolling for emergency section
+            const emergencyLinks = document.querySelectorAll('a[href="#emergency"]');
+            emergencyLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const emergencySection = document.getElementById('emergency');
+                    if (emergencySection) {
+                        window.scrollTo({
+                            top: emergencySection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Add animation to service cards on scroll
+            const serviceCards = document.querySelectorAll('.service-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            serviceCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+        
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .service-card {
+                animation: fadeInUp 0.6s ease;
+            }
+            
+            .hotline-number, .lawyer-contact {
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            
+            .hotline-number:hover {
+                transform: scale(1.05);
+                box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+            }
+            
+            .lawyer-contact:hover {
+                color: var(--primary-color) !important;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
